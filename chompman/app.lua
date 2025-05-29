@@ -114,7 +114,7 @@ local dirForKey = {
 function App:event(event)
 	App.super.event(self, event)
 	if ig.igGetIO()[0].WantCaptureKeyboard then return end
-	if event[0].type == sdl.SDL_MOUSEBUTTONDOWN then
+	if event[0].type == sdl.SDL_EVENT_MOUSE_BUTTON_DOWN then
 		--[[
 		if event[0].button.button == sdl.SDL_BUTTON_WHEELUP then
 			viewDist = viewDist * zoomFactor
@@ -122,20 +122,20 @@ function App:event(event)
 			viewDist = viewDist / zoomFactor
 		end
 		--]]
-	elseif event[0].type == sdl.SDL_KEYDOWN or event[0].type == sdl.SDL_KEYUP then
-		if event[0].key.keysym.sym == sdl.SDLK_LSHIFT then
-			leftShiftDown = event[0].type == sdl.SDL_KEYDOWN
-		elseif event[0].key.keysym.sym == sdl.SDLK_RSHIFT then
-			rightShiftDown = event[0].type == sdl.SDL_KEYDOWN
+	elseif event[0].type == sdl.SDL_EVENT_KEY_DOWN or event[0].type == sdl.SDL_EVENT_KEY_UP then
+		if event[0].key.key == sdl.SDLK_LSHIFT then
+			leftShiftDown = event[0].type == sdl.SDL_EVENT_KEY_DOWN
+		elseif event[0].key.key == sdl.SDLK_RSHIFT then
+			rightShiftDown = event[0].type == sdl.SDL_EVENT_KEY_DOWN
 		end
 
 		local player = self.game.player
 		if player then
 			for key,dir in pairs(dirForKey) do
-				if event[0].key.keysym.sym == key then
-					if event[0].type == sdl.SDL_KEYDOWN then
+				if event[0].key.key == key then
+					if event[0].type == sdl.SDL_EVENT_KEY_DOWN then
 						player.cmd = bit.bor(player.cmd, dir)
-					elseif event[0].type == sdl.SDL_KEYUP then
+					elseif event[0].type == sdl.SDL_EVENT_KEY_UP then
 						player.cmd = bit.band(player.cmd, bit.bnot(dir))
 					end
 				end
