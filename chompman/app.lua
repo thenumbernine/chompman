@@ -134,9 +134,9 @@ function App:event(event)
 			for key,dir in pairs(dirForKey) do
 				if event[0].key.key == key then
 					if event[0].type == sdl.SDL_EVENT_KEY_DOWN then
-						player.cmd = bit.bor(player.cmd, dir)
+						player.cmd = player.cmd | dir
 					elseif event[0].type == sdl.SDL_EVENT_KEY_UP then
-						player.cmd = bit.band(player.cmd, bit.bnot(dir))
+						player.cmd = player.cmd & ~dir
 					end
 				end
 			end
@@ -169,7 +169,7 @@ function App:update()
 		)
 		+ self.game.player.pos
 
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	local ar = self.width / self.height
 	local znear = 1

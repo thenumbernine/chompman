@@ -28,7 +28,7 @@ Map.wallSize = 3
 Map.colSize = Map.corridorSize + Map.wallSize
 --Map.numCols = vec3d(10,7,7)
 Map.numCols = vec3d(5,5,3)
-Map.size = vec3d(1,1,1)*Map.numCols*Map.colSize
+Map.size = Map.numCols * Map.colSize
 
 local function shuffle(src)
 	local t = table(src)

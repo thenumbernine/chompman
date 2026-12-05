@@ -72,7 +72,7 @@ function Object:update()
 	else
 		for _,cmd in ipairs(self.dirs) do
 			do --if cmd ~= oppositeDir[self.dir] then
-				if bit.band(self.cmd, cmd) ~= 0 then
+				if self.cmd & cmd ~= 0 then
 					if self:canMove(cmd) then
 						self.dir = cmd
 					end
